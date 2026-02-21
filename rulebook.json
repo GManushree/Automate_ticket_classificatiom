@@ -1,0 +1,226 @@
+{
+  "company_name": "TechNova Solutions",
+  "company_tagline": "Your satisfaction is our mission.",
+  "response_tone": "professional, empathetic, and solution-oriented",
+
+  "priority_rules": {
+    "P1_CRITICAL": {
+      "label": "Critical",
+      "color": "#FF0000",
+      "emotions": ["anger", "disgust", "fear"],
+      "sentiment_threshold": -0.6,
+      "keywords": ["scam", "fraud", "lawsuit", "worst", "terrible", "unacceptable", "never again", "report", "legal"],
+      "sla_hours": 2,
+      "description": "Customer is extremely upset. Immediate escalation required."
+    },
+    "P2_HIGH": {
+      "label": "High",
+      "color": "#FF8C00",
+      "emotions": ["anger", "sadness"],
+      "sentiment_threshold": -0.3,
+      "keywords": ["disappointed", "frustrated", "broken", "damaged", "wrong item", "overcharged", "urgent"],
+      "sla_hours": 8,
+      "description": "Customer is unhappy and needs prompt attention."
+    },
+    "P3_MEDIUM": {
+      "label": "Medium",
+      "color": "#FFD700",
+      "emotions": ["sadness", "surprise"],
+      "sentiment_threshold": 0.0,
+      "keywords": ["issue", "problem", "not working", "delay", "waiting", "confused", "help"],
+      "sla_hours": 24,
+      "description": "Customer has an issue that needs resolution."
+    },
+    "P4_LOW": {
+      "label": "Low",
+      "color": "#32CD32",
+      "emotions": ["joy", "surprise", "neutral"],
+      "sentiment_threshold": 0.3,
+      "keywords": ["question", "inquiry", "wondering", "how to", "information", "thanks"],
+      "sla_hours": 48,
+      "description": "General inquiry or positive feedback."
+    }
+  },
+
+  "category_rules": {
+    "refund": {
+      "keywords": ["refund", "money back", "return", "reimburse", "credit", "charge back", "overcharged"],
+      "policies": {
+        "refund_window_days": 30,
+        "refund_processing_days": 7,
+        "non_refundable_categories": ["digital_downloads", "gift_cards", "clearance_items", "personalized_items"],
+        "partial_refund_conditions": ["opened_packaging", "minor_damage_by_customer", "used_item"],
+        "full_refund_conditions": ["defective_product", "wrong_item_shipped", "item_not_received", "damaged_in_transit"],
+        "refund_method": "Original payment method within 7 to 10 business days after return is received."
+      },
+      "response_guidelines": [
+        "Always acknowledge the inconvenience first.",
+        "Check if the request falls within the 30 day return window.",
+        "If eligible, clearly explain the refund process and timeline.",
+        "If not eligible, explain the reason politely and offer alternatives like store credit or exchange.",
+        "Never say 'refund denied' directly. Use softer language like 'unfortunately this item falls outside our refund policy'.",
+        "For defective products, always approve the refund and apologize."
+      ]
+    },
+    "shipping": {
+      "keywords": ["shipping", "delivery", "tracking", "shipment", "dispatch", "transit", "courier", "package", "late delivery"],
+      "policies": {
+        "standard_shipping_days": "5 to 7 business days",
+        "express_shipping_days": "2 to 3 business days",
+        "free_shipping_threshold": 50.00,
+        "tracking_available_after": "24 hours of dispatch",
+        "lost_package_claim_days": 15,
+        "reshipment_policy": "Free reshipment for lost or damaged in transit packages."
+      },
+      "response_guidelines": [
+        "Provide tracking information if available.",
+        "For delayed shipments, apologize and provide updated estimated delivery.",
+        "For lost packages beyond 15 days, initiate reshipment or refund.",
+        "Always provide the customer with a direct tracking link if possible.",
+        "Offer express shipping upgrade for significantly delayed orders."
+      ]
+    },
+    "technical_support": {
+      "keywords": ["not working", "error", "bug", "crash", "broken", "malfunction", "defective", "setup", "install", "configure"],
+      "policies": {
+        "warranty_period_months": 12,
+        "extended_warranty_available": true,
+        "replacement_policy": "Free replacement within warranty for manufacturing defects.",
+        "repair_turnaround_days": "5 to 10 business days"
+      },
+      "response_guidelines": [
+        "Ask for specific error messages or symptoms if not provided.",
+        "Provide step by step troubleshooting instructions.",
+        "If troubleshooting fails, offer replacement under warranty.",
+        "For out of warranty items, provide repair cost estimates.",
+        "Always be patient and avoid technical jargon unless the customer uses it first."
+      ]
+    },
+    "billing": {
+      "keywords": ["bill", "charge", "payment", "invoice", "subscription", "renewal", "double charged", "unauthorized"],
+      "policies": {
+        "dispute_window_days": 60,
+        "duplicate_charge_resolution": "Immediate reversal within 3 to 5 business days.",
+        "subscription_cancellation": "Effective at end of current billing cycle.",
+        "proration_policy": "Pro rated refund for mid cycle cancellations on annual plans."
+      },
+      "response_guidelines": [
+        "For double charges, apologize immediately and initiate reversal.",
+        "For unauthorized charges, escalate to fraud team immediately.",
+        "Clearly explain billing cycle and any upcoming charges.",
+        "For subscription issues, confirm cancellation and explain what happens next.",
+        "Always provide a reference number for billing disputes."
+      ]
+    },
+    "account": {
+      "keywords": ["account", "login", "password", "access", "locked", "suspended", "deactivate", "profile", "settings"],
+      "policies": {
+        "password_reset_method": "Email verification link valid for 24 hours.",
+        "account_recovery_verification": "Identity verification through registered email and phone.",
+        "account_suspension_appeal": "Review within 48 hours of appeal submission.",
+        "data_deletion_timeline": "Complete data deletion within 30 days of request."
+      },
+      "response_guidelines": [
+        "Guide through password reset steps clearly.",
+        "For locked accounts, explain the reason and unlock process.",
+        "For suspended accounts, explain the violation and appeal process.",
+        "Never share sensitive account details in the response.",
+        "Always verify identity before making account changes."
+      ]
+    },
+    "product_inquiry": {
+      "keywords": ["product", "feature", "specification", "availability", "stock", "price", "discount", "comparison", "recommend"],
+      "policies": {
+        "price_match_policy": "Price match within 7 days of purchase if item goes on sale.",
+        "stock_notification": "Email notification when out of stock items become available.",
+        "bulk_order_discount": "10% discount for orders above 10 units."
+      },
+      "response_guidelines": [
+        "Provide accurate product information.",
+        "If product is out of stock, offer to notify when available or suggest alternatives.",
+        "For price inquiries, provide current pricing and any available promotions.",
+        "Be helpful without being pushy about upselling.",
+        "If unsure about specifications, say so and offer to connect with product specialist."
+      ]
+    },
+    "complaint": {
+      "keywords": ["complaint", "unhappy", "dissatisfied", "poor service", "rude", "incompetent", "escalate", "manager", "supervisor"],
+      "policies": {
+        "escalation_timeline": "Manager callback within 4 hours.",
+        "compensation_options": ["store_credit", "discount_coupon", "free_shipping", "product_replacement"],
+        "formal_complaint_response": "Written response within 48 hours."
+      },
+      "response_guidelines": [
+        "Always acknowledge the customer's frustration sincerely.",
+        "Never be defensive or dismissive.",
+        "Offer concrete solutions, not just apologies.",
+        "If escalation is requested, confirm it will happen and provide a timeline.",
+        "Offer compensation when the company is clearly at fault.",
+        "Document the complaint thoroughly for internal review."
+      ]
+    },
+    "feedback": {
+      "keywords": ["feedback", "suggestion", "review", "compliment", "great", "excellent", "love", "amazing", "thank"],
+      "response_guidelines": [
+        "Thank the customer warmly for positive feedback.",
+        "Acknowledge specific points they mentioned.",
+        "For suggestions, confirm they will be forwarded to the relevant team.",
+        "Encourage them to share their experience publicly if they are happy.",
+        "Make them feel valued and heard."
+      ]
+    }
+  },
+
+  "escalation_triggers": [
+    "I want to speak to a manager",
+    "This is unacceptable",
+    "I will file a complaint",
+    "Legal action",
+    "Consumer court",
+    "BBB complaint",
+    "Social media",
+    "I have been waiting for weeks",
+    "Third time contacting"
+  ],
+
+  "response_templates": {
+    "greeting": "Thank you for reaching out to TechNova Solutions. I understand your concern and I am here to help.",
+    "empathy_high": "I sincerely apologize for the inconvenience you have experienced. I completely understand your frustration and I want to assure you that resolving this is my top priority.",
+    "empathy_medium": "I am sorry to hear about this issue. Let me look into this right away and find the best solution for you.",
+    "empathy_low": "Thank you for bringing this to our attention. I would be happy to assist you with this.",
+    "closing_positive": "Thank you for your patience. Is there anything else I can help you with today?",
+    "closing_escalation": "I have escalated this to our senior support team. You will receive a response within {sla_hours} hours. Your reference number is {ticket_id}.",
+    "closing_resolved": "I am glad I could help resolve this for you. If you need anything in the future, do not hesitate to reach out. Have a wonderful day!"
+  },
+
+  "forbidden_phrases": [
+    "That is not my problem",
+    "You should have",
+    "As I already told you",
+    "There is nothing I can do",
+    "You are wrong",
+    "That is your fault",
+    "We cannot help",
+    "Read the terms and conditions",
+    "Per our policy"
+  ],
+
+  "compensation_matrix": {
+    "minor_inconvenience": {
+      "options": ["10% discount coupon on next order"],
+      "approval_needed": false
+    },
+    "moderate_issue": {
+      "options": ["20% discount coupon", "Free express shipping on next 3 orders", "$15 store credit"],
+      "approval_needed": false
+    },
+    "major_issue": {
+      "options": ["Full refund + 25% discount coupon", "Product replacement + free shipping", "$50 store credit"],
+      "approval_needed": true
+    },
+    "critical_issue": {
+      "options": ["Full refund + replacement product", "Full refund + $75 store credit + personal apology from manager"],
+      "approval_needed": true
+    }
+  }
+}
