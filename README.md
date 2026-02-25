@@ -1,4 +1,4 @@
-# 🎫 TechNova AI Support Intelligence
+# TechNova AI Support Intelligence
 
 **Automated Ticket Classification, Sentiment Detection & Smart Response Generation**
 
@@ -6,7 +6,7 @@ A production level customer support intelligence system that automatically analy
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 Customer Message
@@ -42,7 +42,7 @@ Customer Message
 └──────────────────┘
 ```
 
-## ✨ Key Features
+## Key Features
 
 **Sentiment Analysis** — Uses fine tuned RoBERTa to classify customer sentiment on a granular scale from Very Negative to Very Positive with confidence scores.
 
@@ -58,7 +58,7 @@ Customer Message
 
 ---
 
-## 🚀 Setup and Installation
+## Setup and Installation
 
 ### Prerequisites
 - Python 3.9 or higher
@@ -99,7 +99,7 @@ The app will open at `http://localhost:8501`
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ticket_classifier/
@@ -124,7 +124,7 @@ ticket_classifier/
 
 ---
 
-## 🧠 How Response Generation Works
+## How Response Generation Works
 
 The system avoids hallucination through a multi layered approach:
 
@@ -142,7 +142,7 @@ The system avoids hallucination through a multi layered approach:
 
 ---
 
-## 📊 Models Used
+## Models Used
 
 | Component | Model | Source |
 |-----------|-------|--------|
@@ -154,7 +154,7 @@ The system avoids hallucination through a multi layered approach:
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 Edit `config.py` to adjust:
 - Model names/paths
